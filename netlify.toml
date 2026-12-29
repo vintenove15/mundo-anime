@@ -1,0 +1,7 @@
+# O Netlify gera o site a cada atualização do repositório
+[build]
+  command = "python3 build.py dist"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
