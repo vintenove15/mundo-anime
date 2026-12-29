@@ -10,3 +10,5 @@ Site de notícias, mangás e guias de anime em português: https://mundoanime-br
 ## Atualizar as notícias
 Edite só o `data.json`, rode `python3 build.py dist` para conferir e faça commit na `main`.
 Notícias que saem da home vão para o fim de `ARQ`/`ARQ_MN` e nunca são apagadas, porque cada uma tem página própria indexada no Google.
+
+Publicação: o Netlify (site mundoanime-br) está ligado a este repositório desde 29/12/2026.
