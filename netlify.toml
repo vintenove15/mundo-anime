@@ -2,6 +2,8 @@
 [build]
   command = "python3 build.py dist"
   publish = "dist"
+  # Mudanças só na pasta instagram/ (posts e gerador) não publicam o site de novo, para economizar créditos
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)instagram' ':(exclude)README.md'"
 
 [build.environment]
   PYTHON_VERSION = "3.11"

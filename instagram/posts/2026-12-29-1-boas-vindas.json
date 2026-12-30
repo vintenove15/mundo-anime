@@ -1,0 +1,48 @@
+{
+ "tipo": "lista",
+ "data": "29 de dezembro de 2026",
+ "selo": "Novo por aqui",
+ "capa": "Bem-vindo ao Mundo Anime",
+ "subtitulo": "Notícias de anime e mangá em português, todo dia, de fã para fã.",
+ "itens": [
+  {
+   "tag": "Todo dia",
+   "titulo": "Notícias de anime e mangá",
+   "texto": "Anúncios, novas temporadas, filmes e lançamentos explicados em poucas linhas, sempre com a fonte."
+  },
+  {
+   "tag": "No Brasil",
+   "titulo": "Lançamentos de mangá por aqui",
+   "texto": "O que Panini, JBC e outras editoras estão trazendo, com data e preço quando divulgados."
+  },
+  {
+   "tag": "Guias",
+   "titulo": "Por onde começar",
+   "texto": "Indicações para quem está chegando agora e para quem quer descobrir a próxima obsessão."
+  },
+  {
+   "tag": "Presentes",
+   "titulo": "Ideias para fãs de anime",
+   "texto": "Mangás, artbooks e colecionáveis separados por faixa de preço, para acertar no presente."
+  }
+ ],
+ "fim": {
+  "titulo": "Ative as notificações",
+  "texto": "Assim você não perde nenhum anúncio. Notícias completas, guia de mangás e agenda da temporada no site."
+ },
+ "legenda": "Chegou o Mundo Anime! 🎌\n\nAqui você acompanha as notícias de anime e mangá todo dia, em português e direto ao ponto: novas temporadas, filmes, lançamentos de mangá no Brasil e guias para quem está começando.\n\n👉 Arraste para ver o que vem por aí\n🔗 Notícias completas no link da bio\n\nQual anime você está acompanhando agora? Conta aqui nos comentários!",
+ "hashtags": [
+  "anime",
+  "animes",
+  "manga",
+  "mangas",
+  "otaku",
+  "animebrasil",
+  "mangabrasil",
+  "noticiasanime",
+  "animebr",
+  "weeb",
+  "animelovers",
+  "comunidadeotaku"
+ ]
+}

@@ -66,12 +66,16 @@ put(r"const C=\[.*?\]\];", "const C=" + js(d["C"]) + ";")
 put(r"const MG=\[\n.*?\]\];", "const MG=[\n" + ",\n".join(js(m) for m in MG) + "];")
 tpl = re.sub(r"Atualizado em \d+ de \w+ de \d{4}", "Atualizado em " + d["atualizado"], tpl)
 
+IG = d.get("INSTAGRAM", "").strip().lstrip("@")
+IG_LINK = f'<a href="https://www.instagram.com/{e(IG)}/" target="_blank" rel="noopener">Instagram @{e(IG)}</a>' if IG else ""
+
 # ---------- caixa de apoio por Pix ----------
 PIX = d.get("PIX", "").strip()
 PIX_BOX = "" if not PIX else f"""<section class="pix" aria-label="Apoie o Mundo Anime"><style>.pix{{max-width:1000px;margin:0 auto 28px;padding:20px;border:1px solid #332c38;border-radius:14px;background:linear-gradient(150deg,#2a0f14,#1e1a22 70%);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}}.pix h2{{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;margin:0 0 4px;color:#f3ece4}}.pix p{{margin:0;color:#b3a9b6;font-size:15px;max-width:52ch}}.pix .k{{display:flex;flex-wrap:wrap;gap:8px;align-items:center}}.pix code{{font-size:14px;background:#0f0d10;color:#f3ece4;border:1px solid #332c38;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere}}.pix button{{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#32bcad;color:#06201d;font:inherit;font-weight:700;cursor:pointer}}</style>
 <div><h2>Apoie o Mundo Anime</h2><p>Curte o site? Qualquer valor por Pix ajuda a manter as notícias saindo. Chave aleatória:</p></div>
 <div class="k"><code id="pixk">{PIX}</code><button type="button" onclick="(navigator.clipboard?navigator.clipboard.writeText('{PIX}'):Promise.reject()).then(()=>{{this.textContent='Chave copiada!'}},()=>{{const r=document.createRange();r.selectNodeContents(document.getElementById('pixk'));const s=getSelection();s.removeAllRanges();s.addRange(r);this.textContent='Selecionada: copie'}})">Copiar chave Pix</button></div></section>"""
 tpl = tpl.replace("<!--PIX-->", PIX_BOX)
+tpl = tpl.replace("<!--IG-->", (" · " + IG_LINK) if IG else "")
 
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(OUT + "/noticias"); os.makedirs(OUT + "/mangas")
@@ -97,7 +101,14 @@ label{display:block;font-weight:700;margin:16px 0 6px}input,textarea{width:100%;
 textarea{min-height:160px}button{margin-top:18px;min-height:46px;padding:0 22px;border:0;border-radius:10px;background:var(--red);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .capa{float:right;margin:0 0 16px 24px;max-width:180px}.capa img{display:block;max-width:100%;height:auto;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}.capa iframe{max-width:100%;border-radius:8px}@media(max-width:560px){.capa{float:none;margin:0 auto 18px;text-align:center}}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0}.share a,.share button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:0}.share .wa{background:#25d366;color:#06281a}.share .cp{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}footer div{max-width:1000px;margin:0 auto;padding:28px 16px;display:flex;flex-wrap:wrap;gap:8px 18px}footer a{color:var(--mute)}"""
+
+def compartilhar(path, titulo):
+    from urllib.parse import quote
+    u = BASE + path
+    return (f'<div class="share"><a class="wa" href="https://wa.me/?text={quote(titulo + " " + u)}" target="_blank" rel="noopener">'
+            f'Compartilhar no WhatsApp</a><button type="button" class="cp" data-u="{e(u)}">Copiar link</button></div>')
 
 def page(path, title, desc, body, extra_head="", og_type="website"):
     url = BASE + path
@@ -124,7 +135,8 @@ def page(path, title, desc, body, extra_head="", og_type="website"):
 {body}
 </main>
 <footer>{PIX_BOX}<div><span>Mundo Anime · um guia de fã para fã</span><a href="/presentes.html">Presentes</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Contato</a><a href="/privacidade.html">Política de Privacidade</a>
-<span>Como Associado da Amazon, o Mundo Anime ganha com compras qualificadas.</span></div></footer>
+{IG_LINK}<span>Como Associado da Amazon, o Mundo Anime ganha com compras qualificadas.</span></div></footer>
+<script>document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",()=>{{(navigator.clipboard?navigator.clipboard.writeText(b.dataset.u):Promise.reject()).then(()=>{{b.textContent="Link copiado!"}},()=>{{prompt("Copie o link:",b.dataset.u)}})}}))</script>
 </body></html>"""
     p = OUT + path + ("index.html" if path.endswith("/") else "")
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -150,6 +162,7 @@ for r, area in todas:
 <p class="meta">Publicado em {data_ext} · Fonte: <a href="{e(link)}" rel="noopener">{e(fonte)}</a></p>
 <p class="lead">{e(res)}</p>
 {corpo}
+{compartilhar(f"/noticias/{sl}.html", tit)}
 <div class="box"><p style="margin:0 0 12px">Quer ler a matéria original, com todos os detalhes?</p><a href="{e(link)}" rel="noopener">Ler em {e(fonte)} →</a></div>
 <h2>Outras notícias</h2><ul class="list">{outras(r)}</ul>
 <p style="margin-top:24px"><a href="/noticias/">Ver todas as notícias</a></p></article>"""
@@ -181,6 +194,7 @@ for m in MG:
 <h1>{e(nome)}</h1>
 <p class="meta">de {e(autor)}</p>
 <p class="lead">{e(sin)}</p>
+{compartilhar(f"/mangas/{sl}.html", f"{nome}: sinopse e onde comprar o mangá")}
 {capa(nome)}<div class="box"><dl><dt>Autor</dt><dd>{e(autor)}</dd><dt>Período</dt><dd>{e(per)}</dd><dt>Revista</dt><dd>{e(rev)}</dd><dt>Situação</dt><dd><span class="st">{STL[st]}</span></dd></dl></div>
 <div class="box"><p style="margin:0 0 12px">Os volumes de {e(nome)} saem no Brasil em edições nacionais. Veja preços e volumes disponíveis:</p>
 <a class="buy" href="{amz(nome + ' mangá')}" target="_blank" rel="sponsored nofollow noopener">Ver {e(nome)} na Amazon</a>
@@ -213,6 +227,7 @@ if PRES:
 <p class="lead">Ideias para acertar no presente de um fã de anime e mangá, separadas por faixa de preço. Os links abrem a busca na Amazon já filtrada.</p>
 <p class="meta">Os preços mudam o tempo todo na Amazon: as faixas servem de guia. Os links são de afiliado, e o preço para você não muda.</p>
 {secs}
+{compartilhar("/presentes.html", "Ideias de presente para quem ama anime")}
 <div class="box"><p style="margin:0">Não sabe o que a pessoa já leu? Veja o <a href="/mangas/">guia de mangás essenciais</a> ou a seção <a href="/#comecar">Por onde começar</a>.</p></div>''')
     urls.append(("/presentes.html", d["lastmod"]))
 
