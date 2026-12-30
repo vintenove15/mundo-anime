@@ -1,0 +1,19 @@
+{
+  "tipo": "noticias",
+  "data": "30 de dezembro de 2026",
+  "selo": "Direto do site",
+  "capa": "6 novidades que você pode ter perdido",
+  "subtitulo": "Jogo de Demon Slayer, novas adaptações e estreia de janeiro.",
+  "itens": [
+    {"tag": "Games", "titulo": "Demon Slayer ganha jogo para celular", "texto": "Kimetsu no Yaiba Mobile: Kengeki, da GungHo com a Aniplex, sai na primavera japonesa de 2027 para iOS e Android. O trailer já mostra cenas de gameplay.", "fonte": "Anime Corner", "cena": "espadas"},
+    {"tag": "Temporada", "titulo": "Tsugumi Project estreia em 7 de janeiro", "texto": "A adaptação do mangá pós-apocalíptico de ippatu chega com exclusividade na HIDIVE e fecha a grade de inverno 2027 do serviço.", "fonte": "Anime Corner", "cena": "terror"},
+    {"tag": "Adaptação", "titulo": "Akari The Final Boss Girl vira anime", "texto": "A LIDENFILMS faz a animação, com exibição pela Crunchyroll. Yoshino Aoyama, a voz da Bocchi de Bocchi the Rock!, dubla a protagonista.", "fonte": "Anime Corner", "cena": "fantasia"},
+    {"tag": "Webtoon", "titulo": "Not Your Typical Reincarnation Story ganha anime", "texto": "O webtoon coreano, com mais de 850 milhões de leituras, será animado pelos estúdios 100studio e NAMU Animation e exibido pela TV Asahi.", "fonte": "Anime Corner", "cena": "magia"},
+    {"tag": "Adaptação", "titulo": "Cho Kaguya Meshi! vai virar anime", "texto": "O mangá derivado do filme Cosmic Princess Kaguya! será adaptado pela mesma equipe do longa. O anúncio saiu num show online em 26 de dezembro.", "fonte": "Anime Corner", "cena": "espaco"},
+    {"tag": "Games", "titulo": "Even the Student Council Has Its Holes! terá jogo", "texto": "A Entergram anunciou o jogo de console logo após o último episódio do anime. Plataformas e data ainda não foram reveladas.", "fonte": "Anime Corner", "cena": "escola"}
+  ],
+  "fim": {"titulo": "Tem mais no site", "texto": "Essas e outras notícias estão completas no Mundo Anime, com o guia de mangás e a agenda da temporada."},
+  "legenda": "Separamos 6 novidades de anime que talvez tenham passado batido 👀\n\nJogo de Demon Slayer para celular, estreia de Tsugumi Project em janeiro e um monte de adaptação nova. Arraste para ver tudo 👉\n\n🔗 Notícias completas no link da bio\n\nQual dessas você vai acompanhar?",
+  "hashtags": ["anime", "animes", "manga", "otaku", "animebrasil", "noticiasanime", "animebr", "weeb", "demonslayer", "kimetsunoyaiba", "tsugumiproject", "webtoon", "crunchyroll", "hidive", "animegames"],
+  "musica": "Gurenge — LiSA (abertura de Demon Slayer). Alternativa: busque 'anime lofi' ou 'japanese instrumental'."
+}
