@@ -11,7 +11,10 @@ Formato do JSON:
   "selo": "Notícias do dia",                 # texto da etiqueta da capa
   "capa": "Título grande da capa",
   "subtitulo": "Uma linha abaixo do título",  # opcional
-  "itens": [ {"tag": "Jump Festa", "titulo": "...", "texto": "...", "fonte": "Anime Corner"} , ... ],
+  "itens": [ {"tag": "Jump Festa", "titulo": "...", "texto": "...", "fonte": "Anime Corner", "cena": "mar"} , ... ],
+                                             # "cena" (opcional): arte original no topo do slide. Opções em cenas.py:
+                                             # ceu mar espadas magia espaco cidade escola esporte romance terror fantasia manga filme misterio
+  "musica": "Sugestão de música para adicionar no app (título e artista)",  # opcional -> musica.txt
   "fim": {"titulo": "...", "texto": "..."},  # opcional: slide final
   "legenda": "Texto da legenda do post",
   "hashtags": ["anime", "manga", ...]
@@ -19,9 +22,12 @@ Formato do JSON:
 Saída: 01.png, 02.png, ... e legenda.txt (legenda + hashtags), na pasta de saída
 (padrão: instagram/saida/<nome do json>/).
 Também gera os itens fixos da marca com:  python3 instagram/gerar.py --marca [pasta_saida]
+E os stories dos Destaques com:          python3 instagram/gerar.py --stories [pasta_saida]
 """
 import json, os, sys, html
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from cenas import cena as desenhar_cena, CENAS
 
 AQUI = Path(__file__).resolve().parent
 FONTES = (AQUI / "fontes").as_uri()
@@ -110,6 +116,8 @@ def capa(p, total):
     return doc(inner, {"mx": 860, "my": 260, "mr": 300, "np": 18, "seed": 11, "py0": 110, "py1": 420})
 
 def item(it, i, total, numerar=True):
+    if it.get("cena"):
+        return item_cena(it, i, total, numerar)
     num = f'<div style="position:absolute;left:60px;top:170px;font:400 340px/1 Dela;color:rgba(255,74,54,.18);z-index:1">{i:02d}</div>' if numerar else ""
     fonte = f'<p style="font-size:30px;font-weight:700;color:#f4a9c0;margin-top:28px">Fonte: {e(it["fonte"])}</p>' if it.get("fonte") else ""
     inner = f"""{topo(f"{i+1}/{total}")}{num}
@@ -121,6 +129,23 @@ def item(it, i, total, numerar=True):
 </div>
 {rodape()}"""
     return doc(inner, {"mx": 1010, "my": 120, "mr": 150, "mo": .55, "ro": .12, "np": 6, "seed": 3 + i, "py0": 140, "py1": 120})
+
+def item_cena(it, i, total, numerar=True):
+    """Slide de notícia com ilustração original no topo (campo "cena" do item)."""
+    num = f'<span style="position:absolute;left:22px;top:18px;font:400 64px/1 Dela;color:#fff;background:rgba(15,13,16,.7);padding:10px 18px;border-radius:16px">{i:02d}</span>' if numerar else ""
+    fonte = f'<p style="font-size:28px;font-weight:700;color:#f4a9c0;margin-top:22px">Fonte: {e(it["fonte"])}</p>' if it.get("fonte") else ""
+    arte = desenhar_cena(it["cena"], seed=i)
+    inner = f"""{topo(f"{i+1}/{total}")}
+<div style="position:absolute;left:72px;top:156px;width:936px;height:470px;border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);z-index:2">{arte}{num}
+ <span style="position:absolute;right:18px;bottom:14px;font-size:20px;font-weight:700;color:#fff;opacity:.75;background:rgba(15,13,16,.5);padding:4px 12px;border-radius:999px">Arte: Mundo Anime</span></div>
+<div class="fitbox" style="position:absolute;left:72px;right:72px;top:660px;bottom:150px;display:flex;flex-direction:column;justify-content:flex-start;z-index:2">
+ <div><span class="tag">{e(it.get("tag",""))}</span></div>
+ <h2 data-fit="44" style="font:400 70px/1.06 Dela;letter-spacing:-1.2px;margin-top:24px">{e(it["titulo"])}</h2>
+ <p data-fit="26" style="font-size:38px;line-height:1.38;color:#e2d6dc;margin-top:22px">{e(it.get("texto",""))}</p>
+ {fonte}
+</div>
+{rodape()}"""
+    return doc(inner, {"mx": 1010, "my": 120, "mr": 120, "mo": .35, "ro": .08, "np": 4, "seed": 3 + i, "py0": 1180, "py1": 40})
 
 def fim(p, total):
     f = p.get("fim") or {}
@@ -162,6 +187,34 @@ def destaque(kanji, palavra, cor):
 </style></head><body><div class="s"><div class="c"><div class="k">{kanji}</div><div class="w">{e(palavra)}</div></div></div>
 <script>document.fonts.ready.then(()=>document.body.dataset.ok='1')</script></body></html>"""
 
+def story(kanji, palavra, cor, titulo, texto, cena_nome):
+    """Story 1080x1920 para abrir cada Destaque."""
+    arte = desenhar_cena(cena_nome, seed=9)
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{FONT_CSS}{BASE_CSS}
+html,body{{width:1080px;height:1920px}}
+.st{{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,{cor} 0%,#1a0e14 55%,#0f0d10 85%)}}
+</style></head><body><div class="st">{topo()}
+<div style="position:absolute;left:72px;top:230px;width:936px;height:470px;border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)">{arte}</div>
+<div style="position:absolute;left:72px;right:72px;top:780px;text-align:center">
+ <div style="font:300px/1 Dela;color:#fff">{kanji}</div>
+ <div class="tag" style="margin-top:30px;font-size:40px">{e(palavra)}</div>
+ <h1 style="font:400 84px/1.05 Dela;margin-top:46px;letter-spacing:-1.5px">{e(titulo)}</h1>
+ <p style="font-size:44px;line-height:1.4;color:#e2d6dc;margin-top:30px">{e(texto)}</p>
+</div>
+<div style="position:absolute;left:72px;right:72px;bottom:150px;background:#f3ece4;color:#16121a;border-radius:24px;padding:28px;text-align:center;font-size:42px;font-weight:700">🔗 {e(SITE)}</div>
+</div><script>document.fonts.ready.then(()=>document.body.dataset.ok='1')</script></body></html>"""
+
+STORIES = [
+    ("story-noticias", "新", "Notícias", "#5a1620", "Notícias de anime todo dia", "Temporadas, filmes e anúncios explicados em português, direto ao ponto.", "cidade"),
+    ("story-mangas", "漫", "Mangás", "#3a1a4a", "Guia de mangás", "Lançamentos no Brasil e o que ler primeiro, com sinopse sem spoiler.", "manga"),
+    ("story-presentes", "贈", "Presentes", "#1f4a3a", "Presentes para fãs", "Ideias por faixa de preço para acertar no presente de quem ama anime.", "fantasia"),
+    ("story-temporada", "季", "Temporada", "#4a3a14", "Agenda da temporada", "O que estreia, quando e onde assistir, atualizado no site.", "ceu"),
+]
+
+def gerar_stories(saida=None):
+    saida = Path(saida) if saida else AQUI / "saida" / "stories"
+    return renderizar([(n, story(*a)) for n, *a in STORIES], saida, (1080, 1920))
+
 def renderizar(pags, saida, tam=(1080, 1350)):
     from playwright.sync_api import sync_playwright
     saida.mkdir(parents=True, exist_ok=True)
@@ -194,6 +247,8 @@ def gerar_post(arq_json, saida=None):
     arqs = renderizar(pags, saida)
     tags = " ".join("#" + h.lstrip("#") for h in p.get("hashtags", []))
     (saida / "legenda.txt").write_text(p.get("legenda", "").strip() + ("\n\n" + tags if tags else "") + "\n", encoding="utf8")
+    if p.get("musica"):
+        (saida / "musica.txt").write_text(p["musica"].strip() + "\n", encoding="utf8")
     return arqs
 
 def gerar_marca(saida=None):
@@ -205,7 +260,9 @@ def gerar_marca(saida=None):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: print(__doc__); sys.exit(1)
-    if sys.argv[1] == "--marca":
+    if sys.argv[1] == "--stories":
+        print("\n".join(map(str, gerar_stories(sys.argv[2] if len(sys.argv) > 2 else None))))
+    elif sys.argv[1] == "--marca":
         print("\n".join(map(str, gerar_marca(sys.argv[2] if len(sys.argv) > 2 else None))))
     else:
         print("\n".join(map(str, gerar_post(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None))))
